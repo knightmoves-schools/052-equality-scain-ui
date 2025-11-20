@@ -1,7 +1,16 @@
-if (1 == '1') {
-    document.getElementById("result").innerHTML = 'equality';
+function priceCheck(price) {
+    if (price == 1.50) {
+        return 'match';
+    }
 }
 
-if (1 === '1') {
-    document.getElementById("result").innerHTML += 'and strict equality';
+function strictPriceCheck(price) {
+    if (price === 1.50) {
+        return 'match';
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.priceCheck = priceCheck;
+    window.strictPriceCheck = strictPriceCheck;
 }
